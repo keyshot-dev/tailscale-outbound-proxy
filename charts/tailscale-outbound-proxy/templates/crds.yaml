@@ -74,6 +74,13 @@ spec:
               proxyStateSecretName:
                 description: The secret to use for storing tailscales state. You do not have to create this secret yourself.
                 type: string
+              replaceType:
+                description: How to replace the service.
+                enum:
+                - Dynamic
+                - Full
+                nullable: true
+                type: string
               replacedServiceTailscaleImage:
                 description: A custom image to use for the tailscale proxy
                 nullable: true
