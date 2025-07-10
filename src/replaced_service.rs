@@ -58,7 +58,10 @@ pub struct ReplacedServiceSpec {
     /// A pull secret to use for the custom image. Do note proxies are started in the same
     /// namespace as this CRD instance, meaning the pull secret should be in the same
     /// namespace as this CRD instance.
-    pub replaced_service_tailscale_image_pull_secret: Option<String>
+    pub replaced_service_tailscale_image_pull_secret: Option<String>,
+
+    /// How to replace the service.
+    pub replace_type: Option<ReplaceType>
 }
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Clone, JsonSchema, Default)]
@@ -91,4 +94,14 @@ pub struct ReplacedServiceResourceStatus {
 
     /// If this is actually working yet.
     pub active: Option<bool>,
+}
+
+#[derive(Serialize, Deserialize, Debug, PartialEq, Clone, JsonSchema, Default)]
+pub enum ReplaceType {
+    /// The service is only replaced if an alternative service is detected that can handle requests.
+    #[default]
+    Dynamic,
+    /// The existing service is completely stopped and replaced with a tailscale proxy.
+    /// WARNING: This will cause downtime for the service.
+    Full
 }

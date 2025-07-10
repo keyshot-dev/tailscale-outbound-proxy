@@ -1,5 +1,5 @@
 use crate::finalizers::{ensure_finalizer, remove_finalizer};
-use crate::replaced_service::{ReplacedService, ReplacedServiceResourceStatus, TestProtocol};
+use crate::replaced_service::{ReplacedService, ReplacedServiceResourceStatus, TestProtocol, ReplaceType};
 use crate::{ContextData, Error};
 use anyhow::{anyhow, Result};
 use k8s_openapi::api::apps::v1::{Deployment, DeploymentSpec, DeploymentStrategy, ReplicaSet};
@@ -604,6 +604,11 @@ async fn test_if_proxy_service_works(
     context: Arc<ContextData>,
     test_proxy_service_name: &str,
 ) -> Result<()> {
+    if resource.spec.replace_type == Some(ReplaceType::Full) {
+        debug!("Skipping proxy service test for full replace type");
+        return Ok(());
+    }
+
     debug!("Testing is proxy service for {test_proxy_service_name} works");
     let namespace = resource.namespace().unwrap();
 
